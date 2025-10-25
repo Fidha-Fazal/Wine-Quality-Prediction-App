@@ -1,0 +1,64 @@
+{% extends 'USER/userBase.html' %}
+{% block header %}
+
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url('../static/images/bg_2.jpg');"
+    data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-center">
+            <div class="col-md-9 ftco-animate mb-5 text-center">
+                <p class="breadcrumbs mb-0"><span class="mr-2"><a href="/userHome">Home <i
+                                class="fa fa-chevron-right"></i></a></span> <span>View Wine <i
+                            class="fa fa-chevron-right"></i></span></p>
+                <h2 class="mb-0 bread">View Wine</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section">
+    <div class="container">
+        <div class="row justify-content-center pb-5">
+            <div class="col-md-7 heading-section text-center ftco-animate">
+                <span class="subheading">Our Delightful offerings</span>
+                <h2>My Orders</h2>
+            </div>
+        </div>
+        <div class="row">
+            {% for i in data %}
+            <div class="col-md-3 d-flex">
+                <div class="product ftco-animate">
+                    <div class="img d-flex align-items-center justify-content-center"
+                        style="background-image: url(/static/media/{{i.pid.image}});">
+                        <div class="desc">
+                            <!-- <p class="meta-prod d-flex">
+                                <a href="/addToCart?id={{i.id}}&price={{i.price}}"
+                                    class="d-flex align-items-center justify-content-center"><span
+                                        class="flaticon-shopping-bag"></span></a>
+                                <a href="/static/media/{{i.image}}" target="_blank"
+                                    class="d-flex align-items-center justify-content-center"><span
+                                        class="flaticon-visibility"></span></a>
+                            </p> -->
+                        </div>
+                    </div>
+                    <div class="text text-center">
+                        <!-- <span class="new">New Arrival</span> -->
+                        <span class="category">{{i.pid.fruit_type}}</span>
+                        <h2>{{i.pid.name}}</h2>
+                        <p>Quantity: {{i.quantity}}</p>
+                        <span class="price">&#8377;{{i.total_price}}</span>
+                        <h6>Mfg Year : {{i.pid.year}}</h6>
+                        <h6>{{i.pid.description}}</h6>
+                        <span>Ordered On :{{i.date}}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+
+{% endblock %}

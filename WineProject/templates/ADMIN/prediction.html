@@ -1,0 +1,129 @@
+{% extends 'USER/userBase.html' %}
+{% block header %}
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url('../static/images/bg_2.jpg');"
+    data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-center">
+            <div class="col-md-9 ftco-animate mb-5 text-center">
+                <p class="breadcrumbs mb-0"><span class="mr-2"><a href="/userHome">Home <i
+                                class="fa fa-chevron-right"></i></a></span> <span>Predict <i
+                            class="fa fa-chevron-right"></i></span></p>
+                <h2 class="mb-0 bread">Predict Now</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section bg-light">
+    <div class="container" style="margin: 0 25%;">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <div class="wrapper px-md-4">
+                    <div class="row no-gutters">
+                        <div class="col-md-7">
+                            <div class="contact-wrap w-100 p-md-5 p-4">
+                                <h3 class="mb-4">Enter Details to Predict</h3>
+                                <form method="post" name="contactForm" class="contactForm">
+                                    {% csrf_token %}
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="label" for="email">Fixed Acidity</label>
+                                                <input type="text" class="form-control" name="fixed" id="email"
+                                                    placeholder="Fixed Acidity" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="label" for="email">Volatile Acidity</label>
+                                                <input type="text" class="form-control" name="volatile" id="email"
+                                                    placeholder="Volatile Acidity" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="label" for="email">Citric Acid</label>
+                                                <input type="text" class="form-control" name="citric" id="email"
+                                                    placeholder="Citric Acid" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="label" for="name">Residual Sugar</label>
+                                                <input type="text" class="form-control" name="residual" id="name"
+                                                    placeholder="Residual Sugar" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="label" for="name">Chlorides</label>
+                                                <input type="text" class="form-control" name="chlorides" id="name"
+                                                    placeholder="Chlorides" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="label" for="name">Free Sulphur Dioxide</label>
+                                                <input type="text" class="form-control" name="free" id="name"
+                                                    placeholder="Free Sulphur Dioxide" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="label" for="name">Total Sulphur Dioxide</label>
+                                                <input type="text" class="form-control" name="total" id="name"
+                                                    placeholder="Total Sulphur Dioxide" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="label" for="name">Density</label>
+                                                <input type="text" class="form-control" name="density" id="name"
+                                                    placeholder="Density" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="label" for="name">PH</label>
+                                                <input type="text" class="form-control" name="ph" id="name"
+                                                    placeholder="PH Value" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="label" for="name">Sulphates</label>
+                                                <input type="text" class="form-control" name="sulphates" id="name"
+                                                    placeholder="Sulphates" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="label" for="name">Alcohol</label>
+                                                <input type="text" class="form-control" name="alcohol" id="name"
+                                                    placeholder="Alcohol" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <input type="submit" value="Predict" class="btn btn-primary">
+                                                <div class="submitting"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% if result %}
+                                    <h2 class="text-center">Wine Quality is :{{result}}</h2>
+                                    {% endif %}
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}
